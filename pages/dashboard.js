@@ -12,7 +12,6 @@ import {
 const ROLE_LABELS = {
   admin: 'Administrador',
   operador: 'Operador',
-  visualizante: 'Visualizante',
 };
 
 const SETE_DIAS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -46,10 +45,9 @@ export default function Dashboard() {
         .eq('id', session.user.id)
         .single();
 
-      const perfilAtual = error || !data ? { email: session.user.email, role: 'visualizante' } : data;
+      const perfilAtual = error || !data ? { email: session.user.email, role: 'operador' } : data;
       setProfile(perfilAtual);
-      const roleAtual = perfilAtual.role || 'visualizante';
-
+      
       // Boas-vindas: mostra só se fizer mais de 7 dias desde a última vez.
       const { data: visita } = await supabase
         .from('visitas_usuario')
@@ -66,14 +64,12 @@ export default function Dashboard() {
           .upsert({ user_id: session.user.id, ultima_boas_vindas: new Date().toISOString() });
       }
 
-      // Avisos de contas a pagar não aparecem pra quem só visualiza.
-      if (roleAtual !== 'visualizante') {
-        const { data: contas } = await supabase
-          .from('contas_pagar')
-          .select('id, pagamento, ano, mes, dia_vencimento, status, valor_previsto');
-        setContasProximas(getContasProximasDoVencimento(contas));
-        setContasAtrasadas(getContasAtrasadas(contas));
-      }
+      // Avisos de contas a pagar.
+      const { data: contas } = await supabase
+        .from('contas_pagar')
+        .select('id, pagamento, ano, mes, dia_vencimento, status, valor_previsto');
+      setContasProximas(getContasProximasDoVencimento(contas));
+      setContasAtrasadas(getContasAtrasadas(contas));
 
       setLoading(false);
     }
@@ -89,7 +85,7 @@ export default function Dashboard() {
     );
   }
 
-  const role = profile?.role || 'visualizante';
+  const role = profile?.role || 'operador';
   const nomeExibicao = profile?.nome || profile?.email;
 
   return (
@@ -104,7 +100,7 @@ export default function Dashboard() {
         {mostrarBoasVindas && (
           <div className="section-card">
             <h2>Bem-vindo, {nomeExibicao}</h2>
-            <p>Use o menu acima para cadastrar as contas a pagar e acompanhar os pagamentos já feitos.</p>
+            <p>Use o menu acima para cadastrar as contas a pagar, acompanhar os pagamentos já feitos e consultar os dados da família.</p>
           </div>
         )}
 

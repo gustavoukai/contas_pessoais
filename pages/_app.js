@@ -7,6 +7,7 @@ const TITULOS = {
   '/dashboard': 'Home',
   '/contas-a-pagar': 'Contas a Pagar',
   '/pagamentos': 'Pagamentos',
+  '/familia': 'Família',
   '/usuarios': 'Usuários',
   '/backups': 'Backups',
   '/backup-completo': 'Backup Sistema',

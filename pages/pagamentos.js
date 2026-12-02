@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { useAuth } from '../lib/useAuth';
-import { useBloqueiaVisualizante } from '../lib/acessoRestrito';
 import Nav from '../components/Nav';
 import TabelaRolavel from '../components/TabelaRolavel';
 import { BotaoEditarIcone } from '../components/Icones';
@@ -34,8 +33,7 @@ function parseDataCurtaParaData(str) {
 }
 
 export default function Pagamentos() {
-  const { loading, canEdit, role } = useAuth();
-  useBloqueiaVisualizante(role, loading);
+  const { loading, canEdit } = useAuth();
 
   const [anos, setAnos] = useState([]);
   const [modoBusca, setModoBusca] = useState('mes'); // 'mes' | 'periodo'

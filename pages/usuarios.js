@@ -6,20 +6,18 @@ import TabelaRolavel from '../components/TabelaRolavel';
 import { BotaoEditarIcone, BotaoApagarIcone } from '../components/Icones';
 
 const ROLES = [
-  { valor: 'visualizante', label: 'Visualizante' },
   { valor: 'operador', label: 'Operador' },
   { valor: 'admin', label: 'Administrador' },
 ];
 
-const emptyForm = { nome: '', email: '', senha: '', role: 'visualizante' };
+const emptyForm = { nome: '', email: '', senha: '', role: 'operador' };
 
 const PERMISSOES = [
-  { area: 'Home', visualizante: 'Ver', operador: 'Ver', admin: 'Ver' },
-  { area: 'Contas a Pagar e Pagamentos', visualizante: 'Sem acesso', operador: 'Ver, cadastrar e editar', admin: 'Ver, cadastrar e editar' },
-  { area: 'Apagar registros (qualquer seção)', visualizante: 'Não pode', operador: 'Não pode', admin: 'Pode' },
-  { area: 'Usuários', visualizante: 'Sem acesso', operador: 'Sem acesso', admin: 'Acesso total' },
-  { area: 'Backups e Backup Sistema', visualizante: 'Sem acesso', operador: 'Sem acesso', admin: 'Acesso total' },
-  { area: 'Avisos de contas a pagar na Home', visualizante: 'Não recebe', operador: 'Recebe', admin: 'Recebe' },
+  { area: 'Home', operador: 'Ver', admin: 'Ver' },
+  { area: 'Contas a Pagar, Pagamentos e Família', operador: 'Ver, cadastrar, editar e apagar', admin: 'Ver, cadastrar, editar e apagar' },
+  { area: 'Usuários', operador: 'Sem acesso', admin: 'Acesso total' },
+  { area: 'Backups e Backup Sistema', operador: 'Sem acesso', admin: 'Acesso total' },
+  { area: 'Avisos de contas a pagar na Home', operador: 'Recebe', admin: 'Recebe' },
 ];
 
 export default function Usuarios() {
@@ -31,7 +29,7 @@ export default function Usuarios() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [editingId, setEditingId] = useState(null);
-  const [editForm, setEditForm] = useState({ nome: '', role: 'visualizante' });
+  const [editForm, setEditForm] = useState({ nome: '', role: 'operador' });
   const [redefinindoSenhaId, setRedefinindoSenhaId] = useState(null);
   const [novaSenha, setNovaSenha] = useState('');
   const [senhaDefinidaAgora, setSenhaDefinidaAgora] = useState(null);
@@ -88,7 +86,7 @@ export default function Usuarios() {
 
   function openEdit(usuario) {
     setEditingId(usuario.id);
-    setEditForm({ nome: usuario.nome || '', role: usuario.role || 'visualizante' });
+    setEditForm({ nome: usuario.nome || '', role: usuario.role || 'operador' });
   }
 
   async function salvarEdicao(id) {
@@ -362,7 +360,6 @@ export default function Usuarios() {
               <thead>
                 <tr>
                   <th>Área</th>
-                  <th>Visualizante</th>
                   <th>Operador</th>
                   <th>Admin</th>
                 </tr>
@@ -371,7 +368,6 @@ export default function Usuarios() {
                 {PERMISSOES.map((p) => (
                   <tr key={p.area}>
                     <td>{p.area}</td>
-                    <td>{p.visualizante}</td>
                     <td>{p.operador}</td>
                     <td>{p.admin}</td>
                   </tr>

@@ -5,10 +5,10 @@ import { useAuth } from '../lib/useAuth';
 
 const LINKS_BASE = [{ href: '/dashboard', label: 'Home' }];
 
-// Visualizante não vê Contas a Pagar nem Pagamentos.
-const LINKS_RESTRITOS = [
+const LINKS_COMUNS = [
   { href: '/contas-a-pagar', label: 'Contas a Pagar' },
   { href: '/pagamentos', label: 'Pagamentos' },
+  { href: '/familia', label: 'Família' },
 ];
 
 const LINKS_ADMIN = [
@@ -21,7 +21,7 @@ export default function Nav() {
   const router = useRouter();
   const { role } = useAuth();
 
-  let links = role === 'visualizante' ? LINKS_BASE : [...LINKS_BASE, ...LINKS_RESTRITOS];
+  let links = [...LINKS_BASE, ...LINKS_COMUNS];
   if (role === 'admin') links = [...links, ...LINKS_ADMIN];
 
   async function handleLogout() {

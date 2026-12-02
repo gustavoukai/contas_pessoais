@@ -69,7 +69,7 @@ export default function BackupCompleto() {
               No menu da esquerda, clique em <strong>"Table Editor"</strong>.
             </li>
             <li>
-              Você verá a lista de tabelas (contas_pagar, contas_pagar_anos, pagamentos, profiles e
+              Você verá a lista de tabelas (contas_pagar, contas_pagar_anos, pagamentos, familia_membros, profiles e
               visitas_usuario). Clique em uma delas.
             </li>
             <li>
@@ -77,7 +77,12 @@ export default function BackupCompleto() {
               menu com três pontinhos "..."). Clique nele e escolha <strong>"Export to CSV"</strong>.
             </li>
             <li>O arquivo CSV é baixado pro seu computador — salve numa pasta com a data de hoje.</li>
-            <li>Repita esse processo para cada tabela importante.</li>
+            <li>Repita esse processo para cada tabela importante (principalmente contas_pagar, pagamentos e familia_membros).</li>
+            <li>
+              As fotos e PDFs anexados na página <strong>Família</strong> não vão dentro do CSV: ficam em{' '}
+              <strong>Storage</strong> (menu da esquerda), no bucket <strong>familia-docs</strong>. Abra cada pasta
+              e baixe os arquivos que quiser guardar.
+            </li>
           </ol>
           <p style={{ marginTop: 10, fontSize: 13, color: 'var(--muted)' }}>
             Cada CSV é uma "fotografia" daquela tabela no momento em que você exportou. Se precisar

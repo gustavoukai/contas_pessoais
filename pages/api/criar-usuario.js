@@ -53,6 +53,10 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Preencha e-mail, senha e nível de acesso.' });
   }
 
+  if (!['admin', 'operador'].includes(role)) {
+    return res.status(400).json({ error: 'Nível de acesso inválido. Use Administrador ou Operador.' });
+  }
+
   const { data: novoUsuario, error: criarError } = await supabaseAdmin.auth.admin.createUser({
     email,
     password: senha,

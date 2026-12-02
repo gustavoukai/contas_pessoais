@@ -3,7 +3,7 @@
 Este é o sistema "irmão" para as contas pessoais. Ele é **separado** do sistema do escritório:
 tem o próprio banco de dados, o próprio repositório e o próprio endereço. Nada se mistura.
 
-Seções do menu: **Home, Contas a Pagar, Pagamentos, Usuários, Backups, Backup Sistema.**
+Seções do menu: **Home, Contas a Pagar, Pagamentos, Família, Usuários, Backups, Backup Sistema.**
 
 Siga esta ordem, exatamente como está escrito.
 
@@ -59,17 +59,18 @@ Pronto: entre com o e-mail e a senha do administrador.
 - **Home** — boas-vindas (1 vez por semana) e avisos de contas que vencem nos próximos 7 dias ou venceram há até 5 dias sem pagar.
 - **Contas a Pagar** — igual ao sistema do escritório: ano/mês, legenda de status, recorrência mensal, totais, linhas "pago" em azul claro e "não pago" em cinza claro, ícones de lápis (editar) e lixeira (apagar).
 - **Pagamentos** — gerado sozinho a partir das contas com status "pago"; busca por mês ou por período; relatório CSV.
+- **Família** — cadastro dos membros do grupo familiar: CPF, RG, passaporte, CNH, título de eleitor, cartão SUS, celulares, tipo sanguíneo, plano de saúde e carteirinha, alergias e medicamentos, com fotos/PDFs dos documentos anexados. Avisa quando passaporte, CNH ou plano estão vencidos ou perto de vencer.
 - **Usuários** — cadastrar, editar, redefinir senha e apagar (só admin).
 - **Backups** — um PDF por mês de Contas a Pagar, atualizado automaticamente a cada alteração (só admin). Botão para gerar todos os meses de uma vez.
 - **Backup Sistema** — explicação de como guardar o código e os dados (só admin).
 
 ## Níveis de acesso
 
-- **Administrador**: tudo, inclusive apagar.
-- **Operador**: Home, Contas a Pagar e Pagamentos (cadastra e edita, não apaga).
-- **Visualizante**: só a Home.
+- **Administrador**: tudo, inclusive Usuários, Backups e Backup Sistema.
+- **Operador**: Home, Contas a Pagar, Pagamentos e Família (cadastra, edita e apaga).
 
 ## Se algo der errado
 
 - Tela com erro de build: Vercel → **Deployments** → clique no deployment → **Logs**.
+- O arquivo `supabase-setup.sql` é só da instalação inicial. Mudanças posteriores vêm em arquivos `supabase-atualizacao-XX.sql`, que se rodam uma vez cada, em ordem.
 - Cadastrar usuário dá erro de "chave não configurada": confira a variável `SUPABASE_SERVICE_ROLE_KEY` na Vercel e faça **Redeploy**.
