@@ -72,10 +72,10 @@ const GRUPOS = [
     titulo: 'Saúde',
     campos: [
       { label: 'Tipo sanguíneo', key: 'tipo_sanguineo' },
-      { label: 'Cartão Nacional de Saúde (CNS)', key: 'cartao_sus', copiar: true },
       { label: 'Operadora', key: 'operadora' },
       { label: 'Plano', key: 'plano' },
       { label: 'Produto', key: 'produto' },
+      { label: 'Cartão Nacional de Saúde (CNS)', key: 'cartao_sus', copiar: true },
       { label: 'Código de identificação (carteirinha)', key: 'plano_carteirinha', copiar: true },
       { label: 'Código da empresa', key: 'codigo_empresa', copiar: true },
       { label: 'Nome da empresa', key: 'nome_empresa' },
@@ -670,7 +670,7 @@ export default function Familia() {
             </div>
 
             <div className="form-section-title">Saúde</div>
-            <div className="form-grid">
+            <div className="form-grid form-grid-alinhado">
               <div>
                 <label>Tipo sanguíneo</label>
                 <select value={form.tipo_sanguineo} onChange={(e) => updateField('tipo_sanguineo', e.target.value)}>
@@ -683,10 +683,6 @@ export default function Familia() {
                 </select>
               </div>
               <div>
-                <label>Cartão Nacional de Saúde (CNS - cartão SUS)</label>
-                <input value={form.cartao_sus} onChange={(e) => updateField('cartao_sus', e.target.value)} />
-              </div>
-              <div>
                 <label>Operadora</label>
                 <input value={form.operadora} onChange={(e) => updateField('operadora', e.target.value)} />
               </div>
@@ -697,6 +693,10 @@ export default function Familia() {
               <div>
                 <label>Produto</label>
                 <input value={form.produto} onChange={(e) => updateField('produto', e.target.value)} />
+              </div>
+              <div>
+                <label>Cartão Nacional de Saúde (CNS - cartão SUS)</label>
+                <input value={form.cartao_sus} onChange={(e) => updateField('cartao_sus', e.target.value)} />
               </div>
               <div>
                 <label>Código de identificação (carteirinha)</label>

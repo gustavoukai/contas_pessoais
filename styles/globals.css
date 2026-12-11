@@ -721,3 +721,10 @@ table.data-table {
 .menu-flutuante button:hover {
   background: #eaf0ee;
 }
+
+/* Grade de formulário em que os campos (mesmo com rótulo longo, em 2 linhas) ficam com as caixas alinhadas */
+.form-grid-alinhado > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}

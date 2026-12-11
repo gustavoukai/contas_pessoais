@@ -750,8 +750,8 @@ export default function ContasAPagar() {
                         <th>Venc.</th>
                         <th>Status</th>
                         <th>Data pagto.</th>
-                        <th>Valor pago</th>
-                        <th>Valor previsto</th>
+                        <th>$ Pago</th>
+                        <th>$ Previsto</th>
                         {canDelete && <th></th>}
                       </tr>
                     </thead>
