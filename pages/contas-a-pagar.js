@@ -76,6 +76,69 @@ export default function ContasAPagar() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
+  // Coluna "Visualizar": quadrinhos que escondem linhas só nesta tela.
+  const [ocultos, setOcultos] = useState(() => new Set());
+  const [visualizarLiberado, setVisualizarLiberado] = useState(false);
+  const [menuVisualizar, setMenuVisualizar] = useState(null);
+
+  // Ao trocar de ano ou mês, volta tudo ao normal (todas as contas à mostra e quadrinhos bloqueados).
+  useEffect(() => {
+    setOcultos(new Set());
+    setVisualizarLiberado(false);
+    setMenuVisualizar(null);
+  }, [anoSelecionado, mesSelecionado]);
+
+  // Fecha o menu ao clicar fora, rolar ou redimensionar a janela.
+  useEffect(() => {
+    if (!menuVisualizar) return undefined;
+    function fecharSeFora(e) {
+      if (e.target.closest && (e.target.closest('.menu-flutuante') || e.target.closest('.btn-visualizar'))) return;
+      setMenuVisualizar(null);
+    }
+    function fechar() {
+      setMenuVisualizar(null);
+    }
+    document.addEventListener('mousedown', fecharSeFora);
+    window.addEventListener('scroll', fechar, true);
+    window.addEventListener('resize', fechar);
+    return () => {
+      document.removeEventListener('mousedown', fecharSeFora);
+      window.removeEventListener('scroll', fechar, true);
+      window.removeEventListener('resize', fechar);
+    };
+  }, [menuVisualizar]);
+
+  function toggleMenuVisualizar(e) {
+    if (menuVisualizar) {
+      setMenuVisualizar(null);
+      return;
+    }
+    const r = e.currentTarget.getBoundingClientRect();
+    setMenuVisualizar({ top: r.bottom + 4, left: r.left });
+  }
+
+  function desabilitarVisualizar() {
+    setVisualizarLiberado(true);
+    setMenuVisualizar(null);
+  }
+
+  function exibirTodos() {
+    setOcultos(new Set());
+    setVisualizarLiberado(false);
+    setMenuVisualizar(null);
+  }
+
+  function ocultarConta(id) {
+    setOcultos((prev) => {
+      const novo = new Set(prev);
+      novo.add(id);
+      return novo;
+    });
+  }
+
+  const itensVisiveis = items.filter((i) => !ocultos.has(i.id));
+  const qtdOcultas = items.length - itensVisiveis.length;
+
   async function loadAnos() {
     const { data } = await supabase.from('contas_pagar_anos').select('ano').order('ano');
     setAnos((data || []).map((a) => a.ano));
@@ -656,6 +719,16 @@ export default function ContasAPagar() {
                     <thead>
                       <tr>
                         {canEdit && <th></th>}
+                        <th>
+                          <button
+                            type="button"
+                            className="btn-secondary btn-visualizar"
+                            onClick={toggleMenuVisualizar}
+                            style={{ padding: '3px 10px', fontSize: 12 }}
+                          >
+                            Visualizar ▾
+                          </button>
+                        </th>
                         <th>Pagamento</th>
                         <th>Referência</th>
                         <th>Recebedor</th>
@@ -669,7 +742,7 @@ export default function ContasAPagar() {
                       </tr>
                     </thead>
                     <tbody>
-                      {items.map((item) => (
+                      {itensVisiveis.map((item) => (
                         <tr
                           key={item.id}
                           className={[
@@ -684,6 +757,22 @@ export default function ContasAPagar() {
                               <BotaoEditarIcone onClick={() => openEditForm(item)} />
                             </td>
                           )}
+                          <td onClick={(e) => e.stopPropagation()}>
+                            <input
+                              type="checkbox"
+                              checked
+                              disabled={!visualizarLiberado}
+                              onChange={() => ocultarConta(item.id)}
+                              title={visualizarLiberado ? 'Desmarque para esconder esta conta' : 'Bloqueado'}
+                              style={{
+                                width: 16,
+                                height: 16,
+                                margin: 0,
+                                padding: 0,
+                                cursor: visualizarLiberado ? 'pointer' : 'not-allowed',
+                              }}
+                            />
+                          </td>
                           <td>{item.pagamento || '—'}</td>
                           <td>{labelReferencia(item)}</td>
                           <td>{item.recebedor || '—'}</td>
@@ -708,6 +797,7 @@ export default function ContasAPagar() {
                     <tfoot>
                       <tr>
                         {canEdit && <td></td>}
+                        <td></td>
                         <td colSpan={7} style={{ textAlign: 'right', fontWeight: 700 }}>
                           Totais do mês:
                         </td>
@@ -723,6 +813,24 @@ export default function ContasAPagar() {
                   </table>
                 )}
               </TabelaRolavel>
+            )}
+
+            {!showForm && qtdOcultas > 0 && (
+              <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8 }}>
+                {qtdOcultas} conta(s) escondida(s) nesta tela. Os totais acima continuam contando o mês inteiro. Para ver
+                todas de novo: clique em "Visualizar" e escolha "Exibir todos".
+              </p>
+            )}
+
+            {menuVisualizar && (
+              <div className="menu-flutuante" style={{ top: menuVisualizar.top, left: menuVisualizar.left }}>
+                <button type="button" onClick={desabilitarVisualizar}>
+                  Desabilitar
+                </button>
+                <button type="button" onClick={exibirTodos}>
+                  Exibir todos
+                </button>
+              </div>
             )}
           </>
         )}

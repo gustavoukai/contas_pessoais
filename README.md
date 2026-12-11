@@ -56,8 +56,8 @@ Pronto: entre com o e-mail e a senha do administrador.
 
 ## O que o sistema tem
 
-- **Home** — boas-vindas (1 vez por semana) e avisos de contas que vencem nos próximos 7 dias ou venceram há até 5 dias sem pagar.
-- **Contas a Pagar** — igual ao sistema do escritório: ano/mês, legenda de status, recorrência mensal, totais, linhas "pago" em azul claro e "não pago" em cinza claro, ícones de lápis (editar) e lixeira (apagar).
+- **Home** — boas-vindas (1 vez por semana), avisos de contas que vencem nos próximos 7 dias ou venceram há até 5 dias sem pagar, e um lembrete livre por usuário: todos veem o texto de todos, mas só o autor edita ou apaga o seu.
+- **Contas a Pagar** — igual ao sistema do escritório: ano/mês, legenda de status, recorrência mensal, totais, linhas "pago" em azul claro e "não pago" em cinza claro, ícones de lápis (editar) e lixeira (apagar), e a coluna "Visualizar", que esconde contas só na tela (menu: Desabilitar / Exibir todos).
 - **Pagamentos** — gerado sozinho a partir das contas com status "pago"; busca por mês ou por período; relatório CSV.
 - **Família** — cadastro dos membros do grupo familiar: CPF, RG, passaporte, CNH, título de eleitor, cartão SUS, celulares, tipo sanguíneo, plano de saúde e carteirinha, alergias e medicamentos, com fotos/PDFs dos documentos anexados. Avisa quando passaporte, CNH ou plano estão vencidos ou perto de vencer.
 - **Usuários** — cadastrar, editar, redefinir senha e apagar (só admin).
