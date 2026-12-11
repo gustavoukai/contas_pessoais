@@ -5,6 +5,7 @@ import Nav from '../components/Nav';
 import TabelaRolavel from '../components/TabelaRolavel';
 import { BotaoEditarIcone, BotaoApagarIcone } from '../components/Icones';
 import { atualizarBackupDoMes } from '../lib/backupContas';
+import CampoComSugestoes from '../components/CampoComSugestoes';
 import {
   formatParcela,
   formatDataCurta,
@@ -75,6 +76,28 @@ export default function ContasAPagar() {
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+
+  // Sugestões (histórico) que o usuário tirou da lista: guardadas como "campo|valor".
+  const [sugestoesOcultas, setSugestoesOcultas] = useState(() => new Set());
+
+  async function loadSugestoesOcultas() {
+    const { data } = await supabase.from('sugestoes_ocultas').select('campo, valor');
+    setSugestoesOcultas(new Set((data || []).map((r) => `${r.campo}|${r.valor}`)));
+  }
+
+  async function removerSugestao(campo, valor) {
+    const chave = `${campo}|${valor}`;
+    setSugestoesOcultas((prev) => new Set(prev).add(chave));
+    const { error: insertError } = await supabase.from('sugestoes_ocultas').insert({ campo, valor });
+    if (insertError && insertError.code !== '23505') {
+      setSugestoesOcultas((prev) => {
+        const novo = new Set(prev);
+        novo.delete(chave);
+        return novo;
+      });
+      alert('Não foi possível remover essa sugestão agora. Tente novamente.');
+    }
+  }
 
   // Coluna "Visualizar": quadrinhos que escondem linhas só nesta tela.
   const [ocultos, setOcultos] = useState(() => new Set());
@@ -170,6 +193,7 @@ export default function ContasAPagar() {
     if (!loading) {
       loadAnos();
       loadTodasContas();
+      loadSugestoesOcultas();
     }
   }, [loading]);
 
@@ -179,16 +203,25 @@ export default function ContasAPagar() {
   }, [anoSelecionado, mesSelecionado]);
 
   const sugestoesPagamento = useMemo(
-    () => [...new Set(todasContas.map((c) => c.pagamento).filter(Boolean))],
-    [todasContas]
+    () =>
+      [...new Set(todasContas.map((c) => c.pagamento).filter(Boolean))].filter(
+        (v) => !sugestoesOcultas.has(`pagamento|${v}`)
+      ),
+    [todasContas, sugestoesOcultas]
   );
   const sugestoesRecebedor = useMemo(
-    () => [...new Set(todasContas.map((c) => c.recebedor).filter(Boolean))],
-    [todasContas]
+    () =>
+      [...new Set(todasContas.map((c) => c.recebedor).filter(Boolean))].filter(
+        (v) => !sugestoesOcultas.has(`recebedor|${v}`)
+      ),
+    [todasContas, sugestoesOcultas]
   );
   const sugestoesPagador = useMemo(
-    () => [...new Set(todasContas.map((c) => c.pagador).filter(Boolean))],
-    [todasContas]
+    () =>
+      [...new Set(todasContas.map((c) => c.pagador).filter(Boolean))].filter(
+        (v) => !sugestoesOcultas.has(`pagador|${v}`)
+      ),
+    [todasContas, sugestoesOcultas]
   );
 
   async function handleCriarAno() {
@@ -529,16 +562,12 @@ export default function ContasAPagar() {
                 <div className="form-grid">
                   <div>
                     <label>Pagamento</label>
-                    <input
-                      list="lista-pagamento"
+                    <CampoComSugestoes
                       value={form.pagamento}
-                      onChange={(e) => updateField('pagamento', e.target.value)}
+                      onChange={(v) => updateField('pagamento', v)}
+                      sugestoes={sugestoesPagamento}
+                      onRemover={(v) => removerSugestao('pagamento', v)}
                     />
-                    <datalist id="lista-pagamento">
-                      {sugestoesPagamento.map((v) => (
-                        <option key={v} value={v} />
-                      ))}
-                    </datalist>
                   </div>
 
                   <div>
@@ -569,30 +598,22 @@ export default function ContasAPagar() {
 
                   <div>
                     <label>Recebedor</label>
-                    <input
-                      list="lista-recebedor"
+                    <CampoComSugestoes
                       value={form.recebedor}
-                      onChange={(e) => updateField('recebedor', e.target.value)}
+                      onChange={(v) => updateField('recebedor', v)}
+                      sugestoes={sugestoesRecebedor}
+                      onRemover={(v) => removerSugestao('recebedor', v)}
                     />
-                    <datalist id="lista-recebedor">
-                      {sugestoesRecebedor.map((v) => (
-                        <option key={v} value={v} />
-                      ))}
-                    </datalist>
                   </div>
 
                   <div>
                     <label>Pagador</label>
-                    <input
-                      list="lista-pagador"
+                    <CampoComSugestoes
                       value={form.pagador}
-                      onChange={(e) => updateField('pagador', e.target.value)}
+                      onChange={(v) => updateField('pagador', v)}
+                      sugestoes={sugestoesPagador}
+                      onRemover={(v) => removerSugestao('pagador', v)}
                     />
-                    <datalist id="lista-pagador">
-                      {sugestoesPagador.map((v) => (
-                        <option key={v} value={v} />
-                      ))}
-                    </datalist>
                   </div>
 
                   <div>
