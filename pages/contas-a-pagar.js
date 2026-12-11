@@ -722,18 +722,32 @@ export default function ContasAPagar() {
                         <th>
                           <button
                             type="button"
-                            className="btn-secondary btn-visualizar"
+                            className="icon-btn btn-visualizar"
                             onClick={toggleMenuVisualizar}
-                            style={{ padding: '3px 10px', fontSize: 12 }}
+                            title="Visualizar"
+                            aria-label="Visualizar"
+                            style={{ color: 'var(--primary)' }}
                           >
-                            Visualizar ▾
+                            <svg
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                              <circle cx="12" cy="12" r="3" />
+                            </svg>
                           </button>
                         </th>
                         <th>Pagamento</th>
                         <th>Referência</th>
                         <th>Recebedor</th>
                         <th>Pagador</th>
-                        <th>Vencimento</th>
+                        <th>Venc.</th>
                         <th>Status</th>
                         <th>Data pagto.</th>
                         <th>Valor pago</th>
@@ -799,13 +813,13 @@ export default function ContasAPagar() {
                         {canEdit && <td></td>}
                         <td></td>
                         <td colSpan={7} style={{ textAlign: 'right', fontWeight: 700 }}>
-                          Totais do mês:
+                          {qtdOcultas > 0 ? 'Totais das contas exibidas:' : 'Totais do mês:'}
                         </td>
                         <td style={{ fontWeight: 700 }}>
-                          {formatMoney(items.reduce((soma, i) => soma + (Number(i.valor_pago) || 0), 0))}
+                          {formatMoney(itensVisiveis.reduce((soma, i) => soma + (Number(i.valor_pago) || 0), 0))}
                         </td>
                         <td style={{ fontWeight: 700 }}>
-                          {formatMoney(items.reduce((soma, i) => soma + (Number(i.valor_previsto) || 0), 0))}
+                          {formatMoney(itensVisiveis.reduce((soma, i) => soma + (Number(i.valor_previsto) || 0), 0))}
                         </td>
                         {canDelete && <td></td>}
                       </tr>
@@ -817,8 +831,8 @@ export default function ContasAPagar() {
 
             {!showForm && qtdOcultas > 0 && (
               <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8 }}>
-                {qtdOcultas} conta(s) escondida(s) nesta tela. Os totais acima continuam contando o mês inteiro. Para ver
-                todas de novo: clique em "Visualizar" e escolha "Exibir todos".
+                {qtdOcultas} conta(s) escondida(s) nesta tela; os totais acima somam apenas as contas exibidas. Para ver
+                todas de novo: clique no ícone de olho da coluna e escolha "Exibir todos".
               </p>
             )}
 

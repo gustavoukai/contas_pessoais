@@ -19,7 +19,6 @@ const emptyForm = {
   rg: '',
   rg_orgao: '',
   titulo_eleitor: '',
-  cartao_sus: '',
   cnh_numero: '',
   cnh_validade: '',
   passaporte_numero: '',
@@ -28,8 +27,13 @@ const emptyForm = {
   email: '',
   contato_emergencia: '',
   tipo_sanguineo: '',
-  plano_saude: '',
+  cartao_sus: '',
+  operadora: '',
+  plano: '',
+  produto: '',
   plano_carteirinha: '',
+  codigo_empresa: '',
+  nome_empresa: '',
   plano_validade: '',
   alergias: '',
   medicamentos: '',
@@ -45,7 +49,6 @@ const GRUPOS = [
       { label: 'RG', key: 'rg', copiar: true },
       { label: 'Órgão emissor do RG', key: 'rg_orgao' },
       { label: 'Título de eleitor', key: 'titulo_eleitor', copiar: true },
-      { label: 'Cartão SUS', key: 'cartao_sus', copiar: true },
       { label: 'CNH', key: 'cnh_numero', copiar: true },
       { label: 'Validade da CNH', key: 'cnh_validade', tipo: 'data' },
     ],
@@ -69,8 +72,13 @@ const GRUPOS = [
     titulo: 'Saúde',
     campos: [
       { label: 'Tipo sanguíneo', key: 'tipo_sanguineo' },
-      { label: 'Plano de saúde', key: 'plano_saude' },
-      { label: 'Carteirinha', key: 'plano_carteirinha', copiar: true },
+      { label: 'Cartão Nacional de Saúde (CNS)', key: 'cartao_sus', copiar: true },
+      { label: 'Operadora', key: 'operadora' },
+      { label: 'Plano', key: 'plano' },
+      { label: 'Produto', key: 'produto' },
+      { label: 'Código de identificação (carteirinha)', key: 'plano_carteirinha', copiar: true },
+      { label: 'Código da empresa', key: 'codigo_empresa', copiar: true },
+      { label: 'Nome da empresa', key: 'nome_empresa' },
       { label: 'Validade do plano', key: 'plano_validade', tipo: 'data' },
       { label: 'Alergias', key: 'alergias' },
       { label: 'Medicamentos de uso contínuo', key: 'medicamentos' },
@@ -605,10 +613,6 @@ export default function Familia() {
                 <input value={form.titulo_eleitor} onChange={(e) => updateField('titulo_eleitor', e.target.value)} />
               </div>
               <div>
-                <label>Cartão SUS</label>
-                <input value={form.cartao_sus} onChange={(e) => updateField('cartao_sus', e.target.value)} />
-              </div>
-              <div>
                 <label>CNH (número)</label>
                 <input value={form.cnh_numero} onChange={(e) => updateField('cnh_numero', e.target.value)} />
               </div>
@@ -679,15 +683,35 @@ export default function Familia() {
                 </select>
               </div>
               <div>
-                <label>Plano de saúde (operadora e plano)</label>
-                <input value={form.plano_saude} onChange={(e) => updateField('plano_saude', e.target.value)} />
+                <label>Cartão Nacional de Saúde (CNS - cartão SUS)</label>
+                <input value={form.cartao_sus} onChange={(e) => updateField('cartao_sus', e.target.value)} />
               </div>
               <div>
-                <label>Número da carteirinha</label>
+                <label>Operadora</label>
+                <input value={form.operadora} onChange={(e) => updateField('operadora', e.target.value)} />
+              </div>
+              <div>
+                <label>Plano</label>
+                <input value={form.plano} onChange={(e) => updateField('plano', e.target.value)} />
+              </div>
+              <div>
+                <label>Produto</label>
+                <input value={form.produto} onChange={(e) => updateField('produto', e.target.value)} />
+              </div>
+              <div>
+                <label>Código de identificação (carteirinha)</label>
                 <input
                   value={form.plano_carteirinha}
                   onChange={(e) => updateField('plano_carteirinha', e.target.value)}
                 />
+              </div>
+              <div>
+                <label>Código da empresa</label>
+                <input value={form.codigo_empresa} onChange={(e) => updateField('codigo_empresa', e.target.value)} />
+              </div>
+              <div>
+                <label>Nome da empresa</label>
+                <input value={form.nome_empresa} onChange={(e) => updateField('nome_empresa', e.target.value)} />
               </div>
               <div>
                 <label>Validade do plano</label>
